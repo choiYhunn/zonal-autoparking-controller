@@ -1,20 +1,14 @@
-# Zonal Autoparking Controller
+# Technical record — Zonal Autoparking Controller
 
-Ultrasonic-triggered, timed-maneuver parking FSM · [한국어](README.md)
+The concise, updated project overview is available in [README.md](README.md). This document retains detailed implementation, reproduction and attribution notes.
+
+Ultrasonic-triggered, timed-maneuver parking FSM · [한국어](README.ko.md)
 
 This project documents my HPC parking-control design, integration and vehicle debugging during a three-day Zonal E/E workshop in July 2026. I specified the parking sequence, observed the vehicle, and directed revisions to sensing, state transitions, steering polarity and drive direction. Python implementation and edits were AI-assisted; the workshop supplied the ZCU/ECU baseline.
 
 **The public Python code is a new portable reconstruction of my control design.** Historical programs recovered from a private July 8 session remain private because they include the workshop skeleton. [Provenance](docs/provenance.md) separates preserved files, replayed historical edits, hardware observations and the new implementation.
 
-```mermaid
-flowchart LR
-    S["Ultrasonic sensors"] --> E["ECUs ×4<br/>Arduino / FreeRTOS"]
-    E -->|"CAN 500 kbit/s"| Z["ZCUs ×4<br/>Raspberry Pi / SocketCAN"]
-    Z -->|"raw Ethernet / ZCAN"| H["HPC parking FSM"]
-    H -->|"Steering / drive commands"| Z
-    Z --> E
-    E --> A["Steering: Zone 1<br/>Drive: Zones 2–4"]
-```
+See the [engineering illustration and overview](README.md).
 
 | Work | Evidence / implementation |
 |---|---|
